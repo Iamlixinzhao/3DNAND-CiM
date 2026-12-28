@@ -1,0 +1,6 @@
+# Python packages used by the release (Python >= 3.9)
+numpy>=1.22
+matplotlib>=3.5
+# The circuit simulator is the separate program ngspice (>= 40; verified with ngspice-44.2).
+#   Ubuntu/Debian: sudo apt-get install ngspice
+#   macOS:         brew install ngspice

@@ -1,0 +1,109 @@
+{
+  "scope": "2-bit exhaustive check only; not 128-bit numerical optimization",
+  "comparisons": [
+    {
+      "V0": 5.32,
+      "sigma": 0.015,
+      "h": 0,
+      "enumerated_probability": 1.0,
+      "recurrence_probability": 1.0,
+      "decisions": 4
+    },
+    {
+      "V0": 5.32,
+      "sigma": 0.015,
+      "h": 1,
+      "enumerated_probability": 0.5,
+      "recurrence_probability": 0.5,
+      "decisions": 8
+    },
+    {
+      "V0": 5.32,
+      "sigma": 0.015,
+      "h": 2,
+      "enumerated_probability": 0.25,
+      "recurrence_probability": 0.25,
+      "decisions": 4
+    },
+    {
+      "V0": 5.34,
+      "sigma": 0.03,
+      "h": 0,
+      "enumerated_probability": 1.0,
+      "recurrence_probability": 1.0,
+      "decisions": 4
+    },
+    {
+      "V0": 5.34,
+      "sigma": 0.03,
+      "h": 1,
+      "enumerated_probability": 0.5,
+      "recurrence_probability": 0.5,
+      "decisions": 8
+    },
+    {
+      "V0": 5.34,
+      "sigma": 0.03,
+      "h": 2,
+      "enumerated_probability": 0.25,
+      "recurrence_probability": 0.25,
+      "decisions": 4
+    },
+    {
+      "V0": 5.3956,
+      "sigma": 0.06,
+      "h": 0,
+      "enumerated_probability": 1.0,
+      "recurrence_probability": 1.0,
+      "decisions": 4
+    },
+    {
+      "V0": 5.3956,
+      "sigma": 0.06,
+      "h": 1,
+      "enumerated_probability": 1.0,
+      "recurrence_probability": 1.0,
+      "decisions": 8
+    },
+    {
+      "V0": 5.3956,
+      "sigma": 0.06,
+      "h": 2,
+      "enumerated_probability": 1.0,
+      "recurrence_probability": 1.0,
+      "decisions": 4
+    },
+    {
+      "V0": 5.465,
+      "sigma": 0.06,
+      "h": 0,
+      "enumerated_probability": 1.0,
+      "recurrence_probability": 1.0,
+      "decisions": 4
+    },
+    {
+      "V0": 5.465,
+      "sigma": 0.06,
+      "h": 1,
+      "enumerated_probability": 1.0,
+      "recurrence_probability": 1.0,
+      "decisions": 8
+    },
+    {
+      "V0": 5.465,
+      "sigma": 0.06,
+      "h": 2,
+      "enumerated_probability": 1.0,
+      "recurrence_probability": 1.0,
+      "decisions": 4
+    }
+  ],
+  "all_match": true,
+  "gaussian_necessary_bound": {
+    "N": 128,
+    "pmin": 0.05,
+    "eta_lambda_V": 0.009930726528736966,
+    "sigma_multiplier": 1.992969285225373,
+    "V0_lower_at_sigma_0_06_V": 5.4415088836422605
+  }
+}

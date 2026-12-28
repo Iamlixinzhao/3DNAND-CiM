@@ -1,0 +1,77 @@
+{
+  "hs": [
+    0,
+    32,
+    64,
+    96,
+    128
+  ],
+  "reads": 500,
+  "layout": 1,
+  "seed": 2026111703,
+  "batch": 50,
+  "frozen_sha256": "16e83e750deb595ea1a30685b8dc084072484bc380e5ec6c4822a7f97ec1a408",
+  "jobs": [
+    {
+      "tag": "reads_000_050",
+      "start": 0,
+      "end": 50,
+      "sha256": "139ac82fc4d0ed5761d06d975a5610d6d1e2cb5b050845c1bd304f5e7a756438"
+    },
+    {
+      "tag": "reads_050_100",
+      "start": 50,
+      "end": 100,
+      "sha256": "b329ad14cbfd4057182313c4e32fd4f5e71e453ec5ed498b8a46c661f9ee6ba6"
+    },
+    {
+      "tag": "reads_100_150",
+      "start": 100,
+      "end": 150,
+      "sha256": "2107fe9fab3f56b095a4871e46d37946a01510c64ddb2b29c95a7a0ba3f4dbd3"
+    },
+    {
+      "tag": "reads_150_200",
+      "start": 150,
+      "end": 200,
+      "sha256": "897f9c67c3bea7d7a15c0b23360d84199dad46849b09745c984d3fc5153721c8"
+    },
+    {
+      "tag": "reads_200_250",
+      "start": 200,
+      "end": 250,
+      "sha256": "e2a47ee92f3276c30c4675401c7b9084b405c84e2a7b48b4bc4e8071c4ef370b"
+    },
+    {
+      "tag": "reads_250_300",
+      "start": 250,
+      "end": 300,
+      "sha256": "f682897ea02c7c88da51cb090c840f3e3b740d6fc71d5fdeaba99d5d406b9100"
+    },
+    {
+      "tag": "reads_300_350",
+      "start": 300,
+      "end": 350,
+      "sha256": "56310ba5b683159efb314e84058bf27e91b11f037b73b22d4976ade5d02260cb"
+    },
+    {
+      "tag": "reads_350_400",
+      "start": 350,
+      "end": 400,
+      "sha256": "bfceedb855b6e16715c340ab7d24242f2ed0826824835d2a56994d33cd87e4e6"
+    },
+    {
+      "tag": "reads_400_450",
+      "start": 400,
+      "end": 450,
+      "sha256": "be169de888c39e428c0415901e5eecba370efa9cc892d1e7026d55c492f5e539"
+    },
+    {
+      "tag": "reads_450_500",
+      "start": 450,
+      "end": 500,
+      "sha256": "b60a285a7fefc6e9197524003cf8bd2dd80853a93fcfff6b2dc53fe4681bc62b"
+    }
+  ],
+  "note": "Same WL voltages and mismatch masks in both solvers; native LTspice DC sweep"
+}

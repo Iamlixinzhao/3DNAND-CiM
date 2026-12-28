@@ -1,0 +1,28 @@
+{
+  "mode": "quick",
+  "reads_replayed": 450,
+  "distances": [
+    0,
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    128
+  ],
+  "decision_disagreements_vs_ltspice": 0,
+  "max_abs_current_diff_nA": 0.04991243332744667,
+  "median_rel_current_diff": 7.046903861048183e-07,
+  "elapsed_s": 3.7,
+  "stored_full_verification": {
+    "simulator": "ngspice-44.2 (batch, DC operating point per read, WL voltages replayed from the LTspice deck tables)",
+    "reference": "LTspice full-range rerun, rmse_threshold_128/spice_full_range (mu=5.550 V, sigma=0.108070345 V, 128 bit / 256 cells, VBL=0.7 V, 100 nA)",
+    "decisions": 64500,
+    "decision_disagreements_vs_ltspice": 0,
+    "max_abs_current_diff_A": 4.828098669536776e-09,
+    "median_rel_current_diff": 6.549351013417778e-07,
+    "count_differences": 0
+  }
+}

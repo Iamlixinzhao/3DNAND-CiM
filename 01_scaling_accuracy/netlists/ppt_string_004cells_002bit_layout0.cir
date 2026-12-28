@@ -1,0 +1,68 @@
+* 3D NAND GRNG-CAM scaling demo: 4 cells / 2 bits (all candidate strings, first reads of layout 0)
+* Level-1 models exactly as in Xinzhao's LTspice decks
+.model LVT NMOS(Level=1 VTO=-2.369 KP=200u LAMBDA=0.02)
+.model HVT NMOS(Level=1 VTO=5.312 KP=200u LAMBDA=0.02)
+VREAD_HIGH VREAD_HIGH 0 8.0
+VP001 P001 0 DC 0
+VP002 P002 0 DC 0
+* candidate string with Hamming distance h = 0
+VBLH000 BLH000 0 0.7
+MH000_1 BLH000 VREAD_HIGH NH000_001 NH000_001 HVT W=10u L=1u
+MH000_2 NH000_001 P001 NH000_002 NH000_002 LVT W=10u L=1u
+MH000_3 NH000_002 VREAD_HIGH NH000_003 NH000_003 HVT W=10u L=1u
+MH000_4 NH000_003 P002 0 0 LVT W=10u L=1u
+* candidate string with Hamming distance h = 1
+VBLH001 BLH001 0 0.7
+MH001_1 BLH001 VREAD_HIGH NH001_001 NH001_001 LVT W=10u L=1u
+MH001_2 NH001_001 P001 NH001_002 NH001_002 HVT W=10u L=1u
+MH001_3 NH001_002 VREAD_HIGH NH001_003 NH001_003 HVT W=10u L=1u
+MH001_4 NH001_003 P002 0 0 LVT W=10u L=1u
+* candidate string with Hamming distance h = 2
+VBLH002 BLH002 0 0.7
+MH002_1 BLH002 VREAD_HIGH NH002_001 NH002_001 LVT W=10u L=1u
+MH002_2 NH002_001 P001 NH002_002 NH002_002 HVT W=10u L=1u
+MH002_3 NH002_002 VREAD_HIGH NH002_003 NH002_003 LVT W=10u L=1u
+MH002_4 NH002_003 P002 0 0 HVT W=10u L=1u
+.control
+alter vp001 = 5.39341622343
+alter vp002 = 5.24523584524
+op
+print i(vblh000) i(vblh001) i(vblh002)
+alter vp001 = 5.34195745836
+alter vp002 = 5.35099725046
+op
+print i(vblh000) i(vblh001) i(vblh002)
+alter vp001 = 5.4517722796
+alter vp002 = 5.33376892634
+op
+print i(vblh000) i(vblh001) i(vblh002)
+alter vp001 = 5.28373059949
+alter vp002 = 5.42869670556
+op
+print i(vblh000) i(vblh001) i(vblh002)
+alter vp001 = 5.2523722411
+alter vp002 = 5.34715841504
+op
+print i(vblh000) i(vblh001) i(vblh002)
+alter vp001 = 5.38178093803
+alter vp002 = 5.37498663585
+op
+print i(vblh000) i(vblh001) i(vblh002)
+alter vp001 = 5.32047211912
+alter vp002 = 5.25595055531
+op
+print i(vblh000) i(vblh001) i(vblh002)
+alter vp001 = 5.27273240487
+alter vp002 = 5.3212397286
+op
+print i(vblh000) i(vblh001) i(vblh002)
+alter vp001 = 5.41179357066
+alter vp002 = 5.41978321748
+op
+print i(vblh000) i(vblh001) i(vblh002)
+alter vp001 = 5.20074548506
+alter vp002 = 5.39639587691
+op
+print i(vblh000) i(vblh001) i(vblh002)
+.endc
+.end

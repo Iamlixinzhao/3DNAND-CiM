@@ -1,0 +1,8 @@
+design,function,evidence,energy,latency,comparison_note
+"This work, warm-start, T=500, WL-only",T-read graded Hamming-distance count (similarity ranking),"ngspice transient, Level-1 3D NAND string model, assumed C_WL = 5 pF",121.6 nJ per query per 128-WL set (WL drivers + pass WL),ready-based 3.86 us per WL set (WL settling only),not directly comparable per bit: needs T reads and returns a graded distance
+"This work, warm-start, T=500, with peripheral estimates",T-read graded Hamming-distance count (similarity ranking),"WL energy from SPICE + estimated bit-line, SA and counter energy",729-2316 fJ per bit per candidate at N=10^4,depends on sensing time (0.2 / 1 / 5 us per read; worst case 22.5 us),peripheral values are engineering estimates
+"3D-NAND CAM, Yang et al., Sci. China Inf. Sci. 66, 142402 (2023)",one-shot exact match (TCAM),HSPICE simulation,0.196 fJ/bit/search (16 layers); 0.123 fJ/bit/search (higher layer count),143 ns search (16 layers); 1177 ns (96 layers),"exact match, no graded distance; density 157x SRAM CAM at 16 layers"
+"SRAM TCAM, cited by Yang et al. (32 nm)",one-shot exact match (TCAM),secondary citation,0.58 fJ/bit/search,1 ns,secondary citation
+"SRAM TCAM, Choi et al., IEEE JSSC 40, 254 (2005)",one-shot exact match (TCAM),"cited by Ni et al., NE 2019",0.7 fJ/bit/search,2.2 ns,
+"SRAM TCAM, Huang & Hwang, IEEE JSSC 46, 507 (2011)",one-shot exact match (TCAM),"cited by Ni et al., NE 2019",0.165 fJ/bit/search,not extracted,
+"2FeFET TCAM, Ni et al., Nature Electronics 2, 521 (2019)",exact-match TCAM used for memory-augmented neural networks,measured prototype + simulation,60x lower energy than GPU cosine-distance search,2700x lower latency than GPU,"system-level ratios, not per-bit values"

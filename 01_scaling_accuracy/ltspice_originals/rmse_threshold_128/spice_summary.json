@@ -1,0 +1,47 @@
+{
+  "hs": [
+    0,
+    32,
+    64,
+    96,
+    128
+  ],
+  "modeled_same_sample_count": [
+    500,
+    440,
+    231,
+    97,
+    26
+  ],
+  "ltspice_count": [
+    500,
+    440,
+    231,
+    97,
+    26
+  ],
+  "heldout_model_mean_at_anchors": [
+    500.0,
+    452.5677083333333,
+    222.55208333333334,
+    82.984375,
+    23.880208333333332
+  ],
+  "target_at_anchors": [
+    500.0,
+    375.0,
+    250.0,
+    125.0,
+    0.0
+  ],
+  "paired_count_rmse": 0.0,
+  "paired_count_max_error": 0,
+  "heldout_mean_vs_ltspice_rmse": 9.276269181188894,
+  "model_anchor_rmse_to_target": 34.77355316903925,
+  "ltspice_anchor_rmse_to_target": 34.77355316903925,
+  "decision_disagreements": 0,
+  "decisions": 2500,
+  "nominal_vs_raw_voltage_changes": 0,
+  "audit_rows": 20,
+  "current_audit_max_error_nA": 0.003649546442873086
+}
