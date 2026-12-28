@@ -1,0 +1,20 @@
+{
+  "vread_low_V": 5.531,
+  "sigma_scale_V": 0.1,
+  "reads": 200,
+  "candidate_h": [
+    0,
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    128
+  ],
+  "valid_operating_points": 200,
+  "circuit_sense_decisions": 1800,
+  "fast_solver_decision_disagreements": 0,
+  "pointwise_CIs_containing_analytical_prediction": 9
+}

@@ -1,0 +1,11 @@
+{
+  "candidate": 21,
+  "mu": 5.55,
+  "sigma": 0.108070345,
+  "development_rmse": 43.22937404607647,
+  "stage": "coarse",
+  "threshold_met": true,
+  "evaluated": 21,
+  "stop_reason": "first candidate at or below 50",
+  "seconds": 49.126273625006434
+}

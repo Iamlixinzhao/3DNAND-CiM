@@ -1,0 +1,73 @@
+{
+  "bits": 256,
+  "cells": 512,
+  "reads_per_trial": 500,
+  "block_reads": 25,
+  "initial_mu_grid": [
+    5.4,
+    5.44,
+    5.48,
+    5.52,
+    5.56,
+    5.6,
+    5.64,
+    5.68,
+    5.72
+  ],
+  "initial_sigma_grid": [
+    0.0,
+    0.025,
+    0.04,
+    0.055,
+    0.07,
+    0.085,
+    0.1,
+    0.125,
+    0.15,
+    0.18
+  ],
+  "exploratory_bounds": "Numerical model search, not a verified hardware WL safety window",
+  "objectives": [
+    "coverage75",
+    "mean_accuracy"
+  ],
+  "primary_objective": "K75 coverage first, mean A tie-break; separate mean-A winner",
+  "accuracy": "A_h=P(C_h>C_h+1)+0.5P(tie); h=0..255 equally weighted",
+  "two_sigma": "Common mu within each schedule; low sigma first n1 reads, high sigma remaining 500-n1; n1=25..475 step25",
+  "boundary_rule": "Once only: if any initial single/two winner for either objective uses mu=5.72 or sigma=0.18, add mu5.76,5.80 and sigma0.21,0.24 over expanded Cartesian grid",
+  "refinement": "Top1 per family/objective after boundary scan: mu +/-0.01 V; each sigma +/-0.0075 V; deduplicate; same bounds [5.38,5.82] and sigma[0,0.25]",
+  "shortlist": "Top2 per family per objective after refinement, plus fixed unretuned references; select winner per family/objective on fresh selection only",
+  "splits": {
+    "train": {
+      "layouts": 6,
+      "repeats": 2,
+      "seed": 2026110310
+    },
+    "selection": {
+      "layouts": 12,
+      "repeats": 2,
+      "seed": 2026110311
+    },
+    "test": {
+      "layouts": 48,
+      "repeats": 4,
+      "seed": 2026110312
+    }
+  },
+  "noise": "clip(sum12_uniform-6,-2,2); IID WL/read and shared by candidate strings; sigma scale not exact SD",
+  "masks": "Uniform independent-cardinality layout per h, fixed across reads/repeats",
+  "query": "Fixed SL->low-WL->high-WL ordering, same as prior experiments",
+  "beta": 0.002,
+  "lambda_per_V": 0.02,
+  "VT_H": 5.312,
+  "VT_L": -2.369,
+  "Vread_high": 8.0,
+  "VBL": 0.7,
+  "Isense": 1e-07,
+  "model_scope": "Same assumed Level-1 MOS, body tied source, no subthreshold/parasitic/readout-noise/IV-calibration changes",
+  "kernel_sha256": "6a5769031b5f096474a2e5bf678b1455ae63d17b0cf7178784e80bab732d66bd",
+  "worst_uniform_all_on_threshold_V": 5.472820416728185,
+  "all_on_shortcut": "If mu-2sigma >= U, every read/candidate is provably on under clipped noise; exact constant prefixes used",
+  "no_test_retuning": true,
+  "old_results": "Previous 512-cell data NOT reused for training/selection/test"
+}

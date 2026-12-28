@@ -1,0 +1,8 @@
+design,type,energy,latency,note
+"This work, cold-start (0 V reset each read), T=500","SPICE transient, Level-1 3D NAND string model + assumed C_WL=5 pF",6068.6 nJ per query per 128-WL set (WL drivers + pass WL),100 us fixed 200 ns cycle; 9.22 us ready-based,"array WL energy only; excludes SA, counters, GRNG, peripherals"
+"This work, warm-start (WL held near mu), T=500","SPICE transient, same model",121.6 nJ per query per 128-WL set (50.0x below cold),100 us fixed 200 ns cycle; 3.86 us ready-based,same WL draws; 0/4500 decision differences vs cold and vs LTspice DC
+"3D-NAND CAM, Yang et al., Sci. China Inf. Sci. 66, 142402 (2023)","HSPICE, exact-match TCAM",0.196 fJ/bit/search (16 layers); 0.123 fJ/bit/search (higher layer count in Fig. 6a),143 ns search (16 layers); 1177 ns (96 layers),"exact match, not graded distance; density 157x SRAM CAM at 16 layers"
+"SRAM TCAM, cited by Yang et al. (32 nm)",reference,0.58 fJ/bit/search,"1 ns single search, 2K-word parallelism (as quoted)",secondary citation
+"SRAM TCAM, Choi et al., IEEE JSSC 40, 254 (2005)",reference cited by Ni et al. NE 2019,0.7 fJ/bit/search,2.2 ns search,
+"SRAM TCAM, Huang & Hwang, IEEE JSSC 46, 507 (2011)",reference cited by Ni et al. NE 2019,0.165 fJ/bit/search,not extracted,
+"2FeFET TCAM, Ni et al., Nature Electronics 2, 521 (2019)",measured prototype + simulation,60x lower energy than GPU cosine-distance MANN search,2700x lower latency than GPU MANN search,attentional memory; system-level ratios

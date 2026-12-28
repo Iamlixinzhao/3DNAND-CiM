@@ -1,0 +1,9 @@
+{
+  "setting": "128 bits, Vlow=5.485 V, sigma=0.075 V",
+  "coarse_ds_V": 0.0001,
+  "fine_ds_V": 5e-05,
+  "coarse_quadrature": 48,
+  "fine_quadrature": 80,
+  "max_probability_change": 0.0007131302872890322,
+  "max_mean_count_change_per_500": 0.3565651436445161
+}
