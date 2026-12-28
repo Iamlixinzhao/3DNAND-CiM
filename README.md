@@ -37,6 +37,7 @@ modules. Each module can also be run alone, e.g.
 | `04_baselines_and_plots/` | System-level SSD/peripheral energy & latency baselines and figure generation |
 | `run_all.sh` | One-command driver for all four modules (`--quick` / `--full`) |
 | `requirements.txt` | Python deps (numpy, matplotlib); install ngspice separately |
+| `AGENTS.md` | Guidance for AI coding assistants exploring this repo |
 | `index.html`, `DEMO_MODEL.md` | Interactive GitHub Pages demo and its electrical-model notes |
 
 Each numbered folder has its own `README.md` with methodology, SPICE glossary, and run details.
@@ -64,3 +65,32 @@ Scaling outputs from `01_scaling_accuracy/run_scaling_demo.py` land in
 - **Device model** is Level-1 MOSFET (no variation, disturb, or temperature); all numbers
   are simulations, not chip measurements. The Pages demo is an uncalibrated mechanism sketch.
 - See each folder’s `README.md` for full methodology, SPICE glossary, baselines, and caveats.
+
+## 5. AI-Assisted Exploration (SPICE MCP)
+
+[`AGENTS.md`](AGENTS.md) is written for AI coding assistants (Cursor, Claude Code,
+Codex, …): project mechanism, run entry points, misstatement guardrails, and a
+recommended walkthrough order. Humans can ignore it and stay with §§1–4.
+
+To let an assistant inspect netlists and run ngspice from chat, install open-source
+[`Cognitohazard/ltspice-mcp`](https://github.com/Cognitohazard/ltspice-mcp)
+(`pip install ltspice-mcp` or `uv tool install ltspice-mcp`; works with **ngspice**
+on Linux/macOS/Windows — no LTspice GUI required; Windows can also use LTspice):
+
+```json
+{
+  "mcpServers": {
+    "spice": {
+      "command": "ltspice-mcp",
+      "env": {
+        "LTSPICE_MCP_SIMULATOR": "ngspice",
+        "LTSPICE_MCP_WORKING_DIR": "/path/to/3DNAND-CiM"
+      }
+    }
+  }
+}
+```
+
+Example prompts: explain a `.net` in `02_ltspice_calibration/` or
+`03_energy_latency/`; contrast cold-start vs warm-start WL settling; run a tiny
+sweep and summarize the waveforms.
