@@ -35,7 +35,6 @@ modules. Each module can also be run alone, e.g.
 | `02_ltspice_calibration/` | Python/ngspice Level-1 3D NAND model verification against reference LTspice decks (64,500 DC reads, 0 decision deviations) |
 | `03_energy_latency/` | SPICE transient simulations comparing cold-start vs. warm-start wordline energy and ready-based delay (T = 50–500) |
 | `04_baselines_and_plots/` | System-level SSD/peripheral energy & latency baselines and figure generation |
-| `slides/` | Latest hardware-evaluation deck, PPTX + PDF |
 | `run_all.sh` | One-command driver for all four modules (`--quick` / `--full`) |
 | `requirements.txt` | Python deps (numpy, matplotlib); install ngspice separately |
 | `AGENTS.md` | Guidance for AI coding assistants exploring this repo |
