@@ -48,13 +48,19 @@ def main():
     a.legend(fontsize=8, frameon=False)
 
     b = ax[0, 1]
-    b.plot(T, [float(r["fixed_cycle_latency_us"]) for r in sweep], "k--", label="Fixed 200 ns cycle (both modes)")
-    b.plot(T, [float(r["cold_ready_latency_us"]) for r in sweep], "o-", color="#B23A48", label="Cold, ready-based (WL settling only)")
-    b.plot(T, [float(r["warm_ready_latency_us"]) for r in sweep], "s-", color="#2B6F9C", label="Warm, ready-based (WL settling only)")
+    fixed = [float(r["fixed_cycle_latency_us"]) for r in sweep]
+    cold = [float(r["cold_ready_latency_us"]) for r in sweep]
+    warm = [float(r["warm_ready_latency_us"]) for r in sweep]
+    b.plot(T, fixed, "k--", label="Budget: T x 200 ns fixed cycle")
+    b.plot(T, cold, "o-", color="#B23A48", label="Cold-start, cumulative WL settling")
+    b.plot(T, warm, "s-", color="#2B6F9C", label="Warm-start, cumulative WL settling")
+    for t, c, w in zip(T, cold, warm):
+        b.annotate(f"{c / w:.1f}x", (t, c), textcoords="offset points", xytext=(4, 6), fontsize=8)
+    b.set_yscale("log")
     b.set_xlabel("Repeated reads T")
-    b.set_ylabel("Latency, one WL set (us)")
-    b.set_title("(b) WL-settling latency (sensing time not included)", fontsize=10)
-    b.grid(alpha=.25)
+    b.set_ylabel("Cumulative WL-settling latency over T reads (us)")
+    b.set_title("(b) Cumulative WL-settling latency vs T (sensing time not included)", fontsize=10)
+    b.grid(alpha=.25, which="both")
     b.legend(fontsize=8, frameon=False)
 
     c = ax[1, 0]
@@ -74,15 +80,16 @@ def main():
     comp = rd(RESULTS / "comparison_main_table.csv")
     Ns = [int(r["N_vectors"]) for r in comp]
     x = np.arange(len(Ns))
-    wdt = 0.2
-    d.bar(x - 1.5 * wdt, [float(r["baseline_total_low_uJ"]) for r in comp], wdt, color="#777777", label="Read-out + host Hamming (low)")
-    d.bar(x - 0.5 * wdt, [float(r["baseline_total_high_uJ"]) for r in comp], wdt, color="#BBBBBB", label="Read-out + host Hamming (high)")
-    d.bar(x + 0.5 * wdt, [float(r["ours_WL_only_warm_uJ"]) for r in comp], wdt, color="#9CC3DC", label="This work, warm-start, WL-only")
-    d.bar(x + 1.5 * wdt, [float(r["ours_with_peripheral_high_uJ"]) for r in comp], wdt, color="#2B6F9C",
+    wdt = 0.25
+    d.bar(x - wdt, [float(r["baseline_total_low_uJ"]) for r in comp], wdt, color="#888888",
+          label="Read-out + host Hamming (DRAM 1.3 nJ / 64-bit)")
+    d.bar(x, [float(r["ours_WL_only_warm_uJ"]) for r in comp], wdt, color="#9CC3DC", label="This work, warm-start, WL-only")
+    d.bar(x + wdt, [float(r["ours_with_peripheral_high_uJ"]) for r in comp], wdt, color="#2B6F9C",
           label="This work, warm-start, + peripheral estimates (high)")
     for i, r in enumerate(comp):
-        d.annotate(f"{float(r['saving_with_peripheral_low_x']):.0f}-\n{float(r['saving_with_peripheral_high_x']):.0f}x",
-                   (x[i] + 1.5 * wdt, float(r["ours_with_peripheral_high_uJ"])), textcoords="offset points",
+        lo = float(r["baseline_total_low_uJ"])
+        d.annotate(f"{lo / float(r['ours_with_peripheral_high_uJ']):.0f}-\n{lo / float(r['ours_with_peripheral_low_uJ']):.0f}x",
+                   (x[i] + wdt, float(r["ours_with_peripheral_high_uJ"])), textcoords="offset points",
                    xytext=(0, 4), ha="center", fontsize=7)
     d.set_yscale("log")
     d.set_xticks(x)
