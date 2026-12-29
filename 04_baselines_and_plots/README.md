@@ -9,6 +9,8 @@ python3 make_plots.py   # writes results/summary_T500_warm_start.png and results
 
 ## Baseline: conventional read-out + host Hamming distance
 
+Full data flow, constants and low/high definition: [BASELINE_SAMSUNG_980PRO.md](BASELINE_SAMSUNG_980PRO.md).
+
 All N stored 128-bit codes are read out of a 3D NAND SSD, moved over the bus, and the host
 computes exact Hamming distances.
 
